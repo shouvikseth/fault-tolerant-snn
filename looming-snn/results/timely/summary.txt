@@ -1,0 +1,146 @@
+=== window 1000.0 (mean over 5 seeds x Vth0 in {1024, 2048}) ===
+                timely_A  timely_B  timely_C  early_A  early_B  early_C  miss_A  miss_B  miss_C  lead_ms_median_A  lead_ms_median_B  lead_ms_median_C  fa_per_min_A  fa_per_min_B  fa_per_min_C  neg_with_fa_A  neg_with_fa_B  neg_with_fa_C  startup_pos_A  startup_pos_B  startup_pos_C  startup_neg_A  startup_neg_B  startup_neg_C  f1_timely_A  f1_timely_B  f1_timely_C  spikes_per_seq_A  spikes_per_seq_B  spikes_per_seq_C
+cond    level                                                                                                                                                                                                                                                                                                                                                                                                                      
+default normal     0.819     0.851     0.881    0.043    0.026    0.018   0.137   0.122   0.100            85.350            92.100            120.20         0.578         0.355         0.548          0.035          0.021          0.035          0.058          0.069          0.028          0.015          0.028          0.018        0.886        0.911        0.922          1522.064           756.245          1035.849
+density high       0.751     0.813     0.887    0.154    0.153    0.081   0.095   0.033   0.032           332.700           273.850            230.20         8.441         6.845         3.800          0.395          0.328          0.223          0.507          0.513          0.334          0.190          0.212          0.134        0.721        0.779        0.856          4913.969          2124.742          1853.682
+        low        0.013     0.159     0.605    0.000    0.000    0.001   0.987   0.841   0.394            23.429            21.389             41.55         0.000         0.000         0.023          0.000          0.000          0.002          0.000          0.000          0.000          0.000          0.000          0.000        0.025        0.244        0.742           150.110            91.969           385.736
+noise   high       0.858     0.883     0.884    0.094    0.057    0.023   0.048   0.060   0.093           151.750           139.250            135.05         2.460         1.627         1.072          0.128          0.096          0.069          0.191          0.223          0.106          0.051          0.079          0.049        0.873        0.899        0.910          2934.276          1350.530          1987.463
+        medium     0.846     0.867     0.884    0.049    0.029    0.020   0.105   0.104   0.096            96.700           100.150            126.00         0.794         0.594         0.640          0.045          0.035          0.042          0.079          0.092          0.039          0.019          0.039          0.022        0.898        0.914        0.921          1780.722           869.029          1174.077
+speed   fast       0.877     0.914     0.946    0.060    0.041    0.020   0.062   0.046   0.033            83.150            87.150            117.05         0.578         0.355         0.548          0.035          0.021          0.035          0.040          0.062          0.022          0.015          0.028          0.018        0.894        0.930        0.931          1375.988           665.552           965.463
+        medium     0.840     0.885     0.914    0.057    0.031    0.026   0.103   0.085   0.060            83.250            90.300            125.20         0.578         0.355         0.548          0.035          0.021          0.035          0.106          0.110          0.045          0.015          0.028          0.018        0.870        0.912        0.912          1371.687           667.326           951.133
+        slow       0.741     0.758     0.784    0.012    0.007    0.007   0.247   0.235   0.209            99.500           103.800            127.30         0.578         0.355         0.548          0.035          0.021          0.035          0.029          0.032          0.015          0.015          0.028          0.018        0.808        0.835        0.833          1247.558           592.917           870.335
+
+=== window 1500.0 (mean over 5 seeds x Vth0 in {1024, 2048}) ===
+                timely_A  timely_B  timely_C  early_A  early_B  early_C  miss_A  miss_B  miss_C  lead_ms_median_A  lead_ms_median_B  lead_ms_median_C  fa_per_min_A  fa_per_min_B  fa_per_min_C  neg_with_fa_A  neg_with_fa_B  neg_with_fa_C  startup_pos_A  startup_pos_B  startup_pos_C  startup_neg_A  startup_neg_B  startup_neg_C  f1_timely_A  f1_timely_B  f1_timely_C  spikes_per_seq_A  spikes_per_seq_B  spikes_per_seq_C
+cond    level                                                                                                                                                                                                                                                                                                                                                                                                                      
+default normal     0.833     0.859     0.890    0.029    0.018    0.009   0.137   0.122   0.100            87.300            92.200            120.25         0.578         0.355         0.548          0.035          0.021          0.035          0.058          0.069          0.028          0.015          0.028          0.018        0.895        0.915        0.927          1522.064           756.245          1035.849
+density high       0.822     0.899     0.931    0.083    0.068    0.037   0.095   0.033   0.032           357.300           294.850            238.85         8.441         6.845         3.800          0.395          0.328          0.223          0.507          0.513          0.334          0.190          0.212          0.134        0.763        0.827        0.880          4913.969          2124.742          1853.682
+        low        0.013     0.159     0.606    0.000    0.000    0.000   0.987   0.841   0.394            23.429            21.389             42.00         0.000         0.000         0.023          0.000          0.000          0.002          0.000          0.000          0.000          0.000          0.000          0.000        0.025        0.244        0.743           150.110            91.969           385.736
+noise   high       0.900     0.911     0.896    0.052    0.030    0.011   0.048   0.060   0.093           161.350           143.550            136.10         2.460         1.627         1.072          0.128          0.096          0.069          0.191          0.223          0.106          0.051          0.079          0.049        0.897        0.915        0.917          2934.276          1350.530          1987.463
+        medium     0.867     0.878     0.893    0.028    0.018    0.011   0.105   0.104   0.096            99.800           100.250            126.20         0.794         0.594         0.640          0.045          0.035          0.042          0.079          0.092          0.039          0.019          0.039          0.022        0.910        0.920        0.926          1780.722           869.029          1174.077
+speed   fast       0.891     0.922     0.947    0.047    0.033    0.019   0.062   0.046   0.033            84.200            87.650            117.05         0.578         0.355         0.548          0.035          0.021          0.035          0.040          0.062          0.022          0.015          0.028          0.018        0.901        0.935        0.932          1375.988           665.552           965.463
+        medium     0.861     0.898     0.933    0.036    0.017    0.007   0.103   0.085   0.060            85.150            91.800            126.10         0.578         0.355         0.548          0.035          0.021          0.035          0.106          0.110          0.045          0.015          0.028          0.018        0.882        0.919        0.922          1371.687           667.326           951.133
+        slow       0.750     0.761     0.791    0.002    0.005    0.000   0.247   0.235   0.209           100.000           104.250            127.80         0.578         0.355         0.548          0.035          0.021          0.035          0.029          0.032          0.015          0.015          0.028          0.018        0.814        0.837        0.838          1247.558           592.917           870.335
+
+=== window 2000.0 (mean over 5 seeds x Vth0 in {1024, 2048}) ===
+                timely_A  timely_B  timely_C  early_A  early_B  early_C  miss_A  miss_B  miss_C  lead_ms_median_A  lead_ms_median_B  lead_ms_median_C  fa_per_min_A  fa_per_min_B  fa_per_min_C  neg_with_fa_A  neg_with_fa_B  neg_with_fa_C  startup_pos_A  startup_pos_B  startup_pos_C  startup_neg_A  startup_neg_B  startup_neg_C  f1_timely_A  f1_timely_B  f1_timely_C  spikes_per_seq_A  spikes_per_seq_B  spikes_per_seq_C
+cond    level                                                                                                                                                                                                                                                                                                                                                                                                                      
+default normal     0.850     0.869     0.898    0.013    0.008    0.002   0.137   0.122   0.100            89.100            92.200            121.70         0.578         0.355         0.548          0.035          0.021          0.035          0.058          0.069          0.028          0.015          0.028          0.018        0.904        0.921        0.931          1522.064           756.245          1035.849
+density high       0.892     0.957     0.962    0.013    0.010    0.007   0.095   0.033   0.032           386.050           321.700            245.70         8.441         6.845         3.800          0.395          0.328          0.223          0.507          0.513          0.334          0.190          0.212          0.134        0.802        0.858        0.896          4913.969          2124.742          1853.682
+        low        0.013     0.159     0.606    0.000    0.000    0.000   0.987   0.841   0.394            23.429            21.389             42.00         0.000         0.000         0.023          0.000          0.000          0.002          0.000          0.000          0.000          0.000          0.000          0.000        0.025        0.244        0.743           150.110            91.969           385.736
+noise   high       0.934     0.929     0.904    0.018    0.011    0.003   0.048   0.060   0.093           168.900           146.100            137.00         2.460         1.627         1.072          0.128          0.096          0.069          0.191          0.223          0.106          0.051          0.079          0.049        0.915        0.925        0.921          2934.276          1350.530          1987.463
+        medium     0.883     0.889     0.901    0.012    0.007    0.003   0.105   0.104   0.096           101.850           100.500            126.70         0.794         0.594         0.640          0.045          0.035          0.042          0.079          0.092          0.039          0.019          0.039          0.022        0.919        0.926        0.931          1780.722           869.029          1174.077
+speed   fast       0.912     0.937     0.962    0.026    0.018    0.005   0.062   0.046   0.033            86.650            89.050            117.65         0.578         0.355         0.548          0.035          0.021          0.035          0.040          0.062          0.022          0.015          0.028          0.018        0.913        0.943        0.939          1375.988           665.552           965.463
+        medium     0.886     0.910     0.940    0.011    0.006    0.000   0.103   0.085   0.060            87.300            93.250            126.15         0.578         0.355         0.548          0.035          0.021          0.035          0.106          0.110          0.045          0.015          0.028          0.018        0.896        0.926        0.926          1371.687           667.326           951.133
+        slow       0.753     0.764     0.791    0.000    0.002    0.000   0.247   0.235   0.209           100.900           104.250            127.80         0.578         0.355         0.548          0.035          0.021          0.035          0.029          0.032          0.015          0.015          0.028          0.018        0.815        0.839        0.838          1247.558           592.917           870.335
+
+=== window vis (mean over 5 seeds x Vth0 in {1024, 2048}) ===
+                timely_A  timely_B  timely_C  early_A  early_B  early_C  miss_A  miss_B  miss_C  lead_ms_median_A  lead_ms_median_B  lead_ms_median_C  fa_per_min_A  fa_per_min_B  fa_per_min_C  neg_with_fa_A  neg_with_fa_B  neg_with_fa_C  startup_pos_A  startup_pos_B  startup_pos_C  startup_neg_A  startup_neg_B  startup_neg_C  f1_timely_A  f1_timely_B  f1_timely_C  spikes_per_seq_A  spikes_per_seq_B  spikes_per_seq_C
+cond    level                                                                                                                                                                                                                                                                                                                                                                                                                      
+default normal     0.834     0.859     0.887    0.028    0.019    0.012   0.137   0.122   0.100            88.200            92.150            120.20         0.578         0.355         0.548          0.035          0.021          0.035          0.058          0.069          0.028          0.015          0.028          0.018        0.895        0.915        0.925          1522.064           756.245          1035.849
+density high       0.798     0.866     0.913    0.107    0.101    0.055   0.095   0.033   0.032           351.300           287.800            233.75         8.441         6.845         3.800          0.395          0.328          0.223          0.507          0.513          0.334          0.190          0.212          0.134        0.749        0.809        0.870          4913.969          2124.742          1853.682
+        low        0.013     0.159     0.605    0.000    0.000    0.000   0.987   0.841   0.394            23.429            21.389             42.00         0.000         0.000         0.023          0.000          0.000          0.002          0.000          0.000          0.000          0.000          0.000          0.000        0.025        0.244        0.742           150.110            91.969           385.736
+noise   high       0.891     0.901     0.891    0.061    0.039    0.016   0.048   0.060   0.093           159.350           142.100            136.05         2.460         1.627         1.072          0.128          0.096          0.069          0.191          0.223          0.106          0.051          0.079          0.049        0.892        0.910        0.914          2934.276          1350.530          1987.463
+        medium     0.866     0.878     0.891    0.029    0.018    0.013   0.105   0.104   0.096            98.750           100.750            126.15         0.794         0.594         0.640          0.045          0.035          0.042          0.079          0.092          0.039          0.019          0.039          0.022        0.910        0.920        0.925          1780.722           869.029          1174.077
+speed   fast       0.886     0.921     0.952    0.052    0.033    0.014   0.062   0.046   0.033            83.200            87.650            118.00         0.578         0.355         0.548          0.035          0.021          0.035          0.040          0.062          0.022          0.015          0.028          0.018        0.899        0.934        0.934          1375.988           665.552           965.463
+        medium     0.868     0.894     0.919    0.029    0.021    0.021   0.103   0.085   0.060            86.250            91.350            125.20         0.578         0.355         0.548          0.035          0.021          0.035          0.106          0.110          0.045          0.015          0.028          0.018        0.886        0.917        0.915          1371.687           667.326           951.133
+        slow       0.750     0.764     0.790    0.003    0.001    0.001   0.247   0.235   0.209           100.450           104.250            127.80         0.578         0.355         0.548          0.035          0.021          0.035          0.029          0.032          0.015          0.015          0.028          0.018        0.814        0.839        0.837          1247.558           592.917           870.335
+
+=== paired differences, W = 1.5 s ('better' = runs out of n=10 where the first model is better) ===
+   cond  level     metric diff  mean_1024_2048    sd  better  n  mean_all_vth0
+default normal  f1_timely  B-A           0.021 0.025       7 10          0.007
+default normal  f1_timely  C-A           0.033 0.017       9 10          0.019
+default normal  f1_timely  C-B           0.012 0.017       8 10          0.011
+default normal     timely  B-A           0.026 0.045       6 10          0.001
+default normal     timely  C-A           0.057 0.034      10 10          0.028
+default normal     timely  C-B           0.031 0.029       9 10          0.027
+default normal      early  B-A          -0.011 0.010       8 10         -0.009
+default normal      early  C-A          -0.020 0.007      10 10         -0.018
+default normal      early  C-B          -0.009 0.009       6 10         -0.009
+default normal fa_per_min  B-A          -0.224 0.294       8 10         -0.293
+default normal fa_per_min  C-A          -0.031 0.382       4 10         -0.144
+default normal fa_per_min  C-B           0.193 0.354       3 10          0.149
+density    low  f1_timely  B-A           0.219 0.223       8 10          0.246
+density    low  f1_timely  C-A           0.718 0.125      10 10          0.641
+density    low  f1_timely  C-B           0.499 0.238      10 10          0.396
+density    low     timely  B-A           0.146 0.164       8 10          0.174
+density    low     timely  C-A           0.593 0.138      10 10          0.535
+density    low     timely  C-B           0.447 0.206      10 10          0.362
+density    low      early  B-A           0.000 0.000       0 10          0.000
+density    low      early  C-A           0.000 0.000       0 10          0.000
+density    low      early  C-B           0.000 0.000       0 10          0.000
+density    low fa_per_min  B-A           0.000 0.000       0 10          0.000
+density    low fa_per_min  C-A           0.023 0.037       0 10          0.022
+density    low fa_per_min  C-B           0.023 0.037       0 10          0.022
+density   high  f1_timely  B-A           0.064 0.031      10 10          0.067
+density   high  f1_timely  C-A           0.117 0.033      10 10          0.130
+density   high  f1_timely  C-B           0.053 0.032      10 10          0.063
+density   high     timely  B-A           0.077 0.028      10 10          0.078
+density   high     timely  C-A           0.109 0.027      10 10          0.113
+density   high     timely  C-B           0.032 0.022      10 10          0.035
+density   high      early  B-A          -0.015 0.021       7 10         -0.012
+density   high      early  C-A          -0.046 0.017      10 10         -0.049
+density   high      early  C-B          -0.031 0.015      10 10         -0.037
+density   high fa_per_min  B-A          -1.596 1.424       9 10         -1.782
+density   high fa_per_min  C-A          -4.640 1.810      10 10         -5.774
+density   high fa_per_min  C-B          -3.044 1.419      10 10         -3.992
+  noise medium  f1_timely  B-A           0.010 0.018       7 10          0.000
+  noise medium  f1_timely  C-A           0.016 0.018       9 10          0.005
+  noise medium  f1_timely  C-B           0.006 0.019       6 10          0.004
+  noise medium     timely  B-A           0.012 0.035       5 10         -0.011
+  noise medium     timely  C-A           0.026 0.033       7 10         -0.005
+  noise medium     timely  C-B           0.015 0.028       7 10          0.006
+  noise medium      early  B-A          -0.010 0.008       9 10         -0.010
+  noise medium      early  C-A          -0.017 0.007       9 10         -0.020
+  noise medium      early  C-B          -0.007 0.011       8 10         -0.010
+  noise medium fa_per_min  B-A          -0.201 0.377       6 10         -0.340
+  noise medium fa_per_min  C-A          -0.154 0.529       5 10         -0.413
+  noise medium fa_per_min  C-B           0.047 0.499       6 10         -0.074
+  noise   high  f1_timely  B-A           0.018 0.022       8 10          0.025
+  noise   high  f1_timely  C-A           0.020 0.022       9 10          0.016
+  noise   high  f1_timely  C-B           0.002 0.021       5 10         -0.009
+  noise   high     timely  B-A           0.011 0.023       8 10          0.004
+  noise   high     timely  C-A          -0.004 0.039       5 10         -0.041
+  noise   high     timely  C-B          -0.015 0.033       5 10         -0.045
+  noise   high      early  B-A          -0.022 0.017       9 10         -0.022
+  noise   high      early  C-A          -0.041 0.019      10 10         -0.042
+  noise   high      early  C-B          -0.019 0.016      10 10         -0.020
+  noise   high fa_per_min  B-A          -0.833 0.908       9 10         -1.348
+  noise   high fa_per_min  C-A          -1.388 1.237       8 10         -2.273
+  noise   high fa_per_min  C-B          -0.555 0.991       7 10         -0.925
+  speed   slow  f1_timely  B-A           0.023 0.039       8 10          0.012
+  speed   slow  f1_timely  C-A           0.024 0.034       8 10          0.010
+  speed   slow  f1_timely  C-B           0.001 0.036       5 10         -0.002
+  speed   slow     timely  B-A           0.011 0.063       3 10         -0.013
+  speed   slow     timely  C-A           0.040 0.066       7 10          0.008
+  speed   slow     timely  C-B           0.030 0.043       9 10          0.021
+  speed   slow      early  B-A           0.002 0.008       1 10         -0.003
+  speed   slow      early  C-A          -0.002 0.005       2 10         -0.006
+  speed   slow      early  C-B          -0.005 0.007       3 10         -0.003
+  speed   slow fa_per_min  B-A          -0.224 0.294       8 10         -0.293
+  speed   slow fa_per_min  C-A          -0.031 0.382       4 10         -0.144
+  speed   slow fa_per_min  C-B           0.193 0.354       3 10          0.149
+  speed medium  f1_timely  B-A           0.038 0.033       9 10          0.024
+  speed medium  f1_timely  C-A           0.040 0.028       9 10          0.031
+  speed medium  f1_timely  C-B           0.002 0.026       7 10          0.007
+  speed medium     timely  B-A           0.037 0.064       6 10          0.006
+  speed medium     timely  C-A           0.072 0.042       9 10          0.038
+  speed medium     timely  C-B           0.034 0.038       8 10          0.032
+  speed medium      early  B-A          -0.019 0.015       7 10         -0.015
+  speed medium      early  C-A          -0.029 0.014       9 10         -0.024
+  speed medium      early  C-B          -0.010 0.013       4 10         -0.009
+  speed medium fa_per_min  B-A          -0.224 0.294       8 10         -0.293
+  speed medium fa_per_min  C-A          -0.031 0.382       4 10         -0.144
+  speed medium fa_per_min  C-B           0.193 0.354       3 10          0.149
+  speed   fast  f1_timely  B-A           0.033 0.027       8 10          0.025
+  speed   fast  f1_timely  C-A           0.030 0.031       8 10          0.028
+  speed   fast  f1_timely  C-B          -0.003 0.029       6 10          0.003
+  speed   fast     timely  B-A           0.031 0.035       8 10          0.011
+  speed   fast     timely  C-A           0.057 0.029      10 10          0.038
+  speed   fast     timely  C-B           0.026 0.026       7 10          0.027
+  speed   fast      early  B-A          -0.015 0.025       5 10         -0.010
+  speed   fast      early  C-A          -0.028 0.016       9 10         -0.025
+  speed   fast      early  C-B          -0.013 0.018       4 10         -0.015
+  speed   fast fa_per_min  B-A          -0.224 0.294       8 10         -0.293
+  speed   fast fa_per_min  C-A          -0.031 0.382       4 10         -0.144
+  speed   fast fa_per_min  C-B           0.193 0.354       3 10          0.149

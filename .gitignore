@@ -20,3 +20,7 @@ data/
 Thumbs.db
 .vscode/
 .idea/
+
+# looming-snn data (re-create with looming-snn/scripts/stream_prep.py)
+*.npz
+*.tar.gz

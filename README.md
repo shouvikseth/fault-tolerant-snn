@@ -4,6 +4,8 @@ A study of how a trained feed-forward LIF spiking network can recover, without l
 
 Course project for CS 525 Brain-Inspired Computing (Fall 2026).
 
+> This repo also holds our second project, **[looming-snn/](looming-snn/)**: an adaptive-threshold spiking network for event-camera collision warning on CARLA-DVS. See its [README](looming-snn/README.md) and [RESULTS.md](looming-snn/RESULTS.md).
+
 ## Main result (v2)
 
 After 80% H1 neuron death, restoring firing rates (threshold and synaptic-scaling homeostasis) recovers about 60% of the lost accuracy. **Covariance redistribution**, a closed-form re-routing of lost inputs onto correlated survivors, recovers 71%. **Self-distillation** from the healthy network recovers 95%, statistically indistinguishable from label-based fine-tuning. Across all rules, how well H2's representation is restored (CKA, ρ = +0.76) predicts accuracy much better than how well its firing rates are restored (ρ = −0.29).
@@ -38,6 +40,7 @@ tests/test_smoke.py smoke test (~10 s, no download)
 REPORT.md           project report
 runs/v2/            v2 raw results (jsonl), tuning, logs, report and figures
 runs/fsdd/          v1 results summaries
+looming-snn/        separate project: event-based looming (collision) detection
 docs/README_v1.md   original v1 README (SHD pipeline, implementation decisions)
 ```
 
