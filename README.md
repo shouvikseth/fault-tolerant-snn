@@ -16,7 +16,7 @@ After 80% H1 neuron death, restoring firing rates (threshold and synaptic-scalin
 | F self-distillation | 0.991 | 0.98 |
 | FT full fine-tune (labels) | 0.998 | 0.98 |
 
-5 networks (5-fold CV by FSDD take), 5 damage seeds, hyper-parameters tuned on a validation split. Full write-up, caveats and statistics: **[RESULTS_v2.md](RESULTS_v2.md)** and [runs/v2/report/results.md](runs/v2/report/results.md).
+5 networks (5-fold CV by FSDD take), 5 damage seeds, hyper-parameters tuned on a validation split. Full report: **[REPORT.md](REPORT.md)**. Results write-up, caveats and statistics: [RESULTS_v2.md](RESULTS_v2.md) and [runs/v2/report/results.md](runs/v2/report/results.md).
 
 ![Neuron loss curves](runs/v2/report/curves_std_neuron.png)
 
@@ -35,6 +35,7 @@ ftsnn/              package
   fsdd.py, data.py, data_cli.py          data encoding and loading
 scripts/v2_jobs.py  job lists for tuning and testing
 tests/test_smoke.py smoke test (~10 s, no download)
+REPORT.md           project report
 runs/v2/            v2 raw results (jsonl), tuning, logs, report and figures
 runs/fsdd/          v1 results summaries
 docs/README_v1.md   original v1 README (SHD pipeline, implementation decisions)
