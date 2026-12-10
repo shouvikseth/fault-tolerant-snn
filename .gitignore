@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Data (re-create with ftsnn.study build / ftsnn.fsdd)
+data/
+*.h5
+*.hdf5
+
+# Model checkpoints (published as a GitHub release asset instead)
+*.pt
+*.pth
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
