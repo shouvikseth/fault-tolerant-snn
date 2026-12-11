@@ -1,0 +1,46 @@
+{
+ "run": "runs/shd_s1",
+ "data": "data/shd",
+ "tag": "neuron_loss",
+ "damage": "neuron",
+ "levels": [
+  0.0,
+  0.1,
+  0.2,
+  0.3,
+  0.4,
+  0.5,
+  0.6,
+  0.7,
+  0.8
+ ],
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "conditions": [
+  "A",
+  "B",
+  "C",
+  "D"
+ ],
+ "eta_th": 0.1,
+ "eta_w": 0.002,
+ "lam": 0.99,
+ "adapt_layers": [
+  "h1",
+  "h2"
+ ],
+ "recovery_batches": 20,
+ "batch_size": 128,
+ "probe": 512,
+ "test_subset": null,
+ "finetune": false,
+ "ft_batches": 60,
+ "ft_lr": 0.001,
+ "trace_every": 10,
+ "device": "auto"
+}
