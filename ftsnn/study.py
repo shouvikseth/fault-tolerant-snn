@@ -59,8 +59,43 @@ def build(recordings, out, seed=0):
     print(f"wrote {out}: {len(files)} recordings")
 
 
+# SHD: one validation speaker per fold, held out from the official train set
+# (the official test set has mostly unseen speakers, so a speaker-held-out
+# validation set mirrors it). Test = the official SHD test set, shared by all
+# five networks.
+SHD_VAL_SPEAKERS = [0, 1, 2, 7, 9]
+
+
+def build_shd(train_h5, test_h5, out):
+    """Merge official shd_train.h5 + shd_test.h5 into one file with extra/split."""
+    os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
+    T, U, L, S, SP = [], [], [], [], []
+    for k, path in enumerate([train_h5, test_h5]):
+        with h5py.File(path, "r") as h:
+            T += list(h["spikes"]["times"][:]); U += list(h["spikes"]["units"][:])
+            L.append(h["labels"][:]); n = len(h["labels"])
+            SP.append(h["extra"]["speaker"][:]); S.append(np.full(n, k, dtype=np.int8))
+    with h5py.File(out, "w") as h:
+        g = h.create_group("spikes")
+        dt = g.create_dataset("times", (len(T),), dtype=h5py.vlen_dtype(np.float32))
+        du = g.create_dataset("units", (len(T),), dtype=h5py.vlen_dtype(np.uint16))
+        for i, (t, u) in enumerate(zip(T, U)):
+            dt[i] = np.asarray(t, np.float32); du[i] = np.asarray(u, np.uint16)
+        h.create_dataset("labels", data=np.concatenate(L).astype(np.uint8))
+        e = h.create_group("extra")
+        e.create_dataset("split", data=np.concatenate(S))
+        e.create_dataset("speaker", data=np.concatenate(SP).astype(np.int16))
+    print(f"wrote {out}: {len(T)} samples")
+
+
 def fold_indices(path, fold):
     with h5py.File(path, "r") as h:
+        if "split" in h["extra"]:                      # SHD
+            split = h["extra"]["split"][:]; spk = h["extra"]["speaker"][:]
+            test = np.where(split == 1)[0]
+            val = np.where((split == 0) & (spk == SHD_VAL_SPEAKERS[fold]))[0]
+            train = np.where((split == 0) & (spk != SHD_VAL_SPEAKERS[fold]))[0]
+            return dict(train=train.tolist(), val=val.tolist(), test=test.tolist())
         take = h["extra"]["take"][:]
     blk = take // 10
     test = np.where(blk == fold)[0]
@@ -100,12 +135,20 @@ def train(a):
     name = f"{'drop' if a.dropout > 0 else 'std'}_f{a.fold}"
     out = os.path.join(a.out, name)
     os.makedirs(out, exist_ok=True)
-    model = SNN(h1=a.h1, h2=a.h2, h1_dropout=a.dropout).to(device)
+    model = SNN(h1=a.h1, h2=a.h2, h1_dropout=a.dropout, tau_mem=a.tau_mem, tau_syn=a.tau_syn).to(device)
     opt = torch.optim.Adam(model.parameters(), lr=a.lr)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, a.epochs)
     gen = torch.Generator().manual_seed(a.seed + 1000 * a.fold)
     log = []
-    for ep in range(a.epochs):
+    ck = os.path.join(out, "ckpt.pt")              # per-epoch resume point
+    start = 0
+    if os.path.exists(ck):
+        st_ = torch.load(ck, weights_only=False)
+        model.load_state_dict(st_["model"]); opt.load_state_dict(st_["opt"])
+        sched.load_state_dict(st_["sched"]); gen.set_state(st_["gen"])
+        torch.set_rng_state(st_["rng"]); log = st_["log"]; start = st_["epoch"] + 1
+        print(f"{name}: resuming at epoch {start}", flush=True)
+    for ep in range(start, a.epochs):
         model.train()
         t0 = time.time()
         for x, y in ds.batches(a.batch_size, shuffle=True, generator=gen,
@@ -118,6 +161,9 @@ def train(a):
         va, _ = evaluate(model, ds, fi["val"], a.batch_size, device)
         log.append(dict(epoch=ep, val_acc=va))
         print(f"{name} ep {ep} val {va:.3f} ({time.time()-t0:.0f}s)", flush=True)
+        torch.save(dict(model=model.state_dict(), opt=opt.state_dict(), sched=sched.state_dict(),
+                        gen=gen.get_state(), rng=torch.get_rng_state(), log=log, epoch=ep), ck + ".tmp")
+        os.replace(ck + ".tmp", ck)
     model.eval()
     A0_val, _ = evaluate(model, ds, fi["val"], a.batch_size, device)
     A0_test, _ = evaluate(model, ds, fi["test"], a.batch_size, device)
@@ -243,7 +289,7 @@ def run(a):
             if line.strip():
                 r = json.loads(line)
                 done.add((r["seed"], r["condition"]))
-    with open(a.out, "a") as f:
+    if True:
         for seed in a.seeds:
             for cond in a.conditions:
                 if (seed, cond) in done:
@@ -251,11 +297,11 @@ def run(a):
                 t0 = time.time()
                 rows = run_condition(base, extra, ds, fi, cond, a.damage, seed, a.levels, hp,
                                      a.split, device)
-                for r in rows:
-                    r.update(net=os.path.basename(a.net.rstrip("/")), damage=a.damage,
-                             split=a.split, hp=a.tag or "")
-                    f.write(json.dumps(r) + "\n")
-                f.flush()
+                with open(a.out, "a") as f:     # closed per condition (durable on network mounts)
+                    for r in rows:
+                        r.update(net=os.path.basename(a.net.rstrip("/")), damage=a.damage,
+                                 split=a.split, hp=a.tag or "")
+                        f.write(json.dumps(r) + "\n")
                 print(f"{os.path.basename(a.net)} {a.damage} {a.split} seed {seed} {cond}: "
                       + " ".join(f"{r['acc']:.2f}" for r in rows)
                       + f" ({time.time()-t0:.0f}s)", flush=True)
@@ -265,6 +311,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build"); b.add_argument("--recordings", required=True); b.add_argument("--out", required=True)
+    bs = sub.add_parser("build-shd"); bs.add_argument("--train", required=True)
+    bs.add_argument("--test", required=True); bs.add_argument("--out", required=True)
     t = sub.add_parser("train")
     t.add_argument("--data", required=True); t.add_argument("--out", required=True)
     t.add_argument("--fold", type=int, required=True); t.add_argument("--dropout", type=float, default=0.0)
@@ -273,6 +321,7 @@ def main(argv=None):
     t.add_argument("--lr", type=float, default=1e-3); t.add_argument("--reg", type=float, default=1.0)
     t.add_argument("--seed", type=int, default=0); t.add_argument("--device", default="cpu")
     t.add_argument("--threads", type=int, default=1)
+    t.add_argument("--tau-mem", type=float, default=20e-3); t.add_argument("--tau-syn", type=float, default=5e-3)
     r = sub.add_parser("run")
     r.add_argument("--data", required=True); r.add_argument("--net", required=True)
     r.add_argument("--out", required=True); r.add_argument("--split", choices=["val", "test"], default="test")
@@ -287,6 +336,8 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.cmd == "build":
         build(a.recordings, a.out)
+    elif a.cmd == "build-shd":
+        build_shd(a.train, a.test, a.out)
     elif a.cmd == "train":
         torch.set_num_threads(a.threads)
         train(a)

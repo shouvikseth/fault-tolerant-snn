@@ -13,8 +13,8 @@ import os
 import sys
 from collections import defaultdict
 
-D = "data/fsdd_all.h5"
-R = "runs/v2"
+D = os.environ.get("V2_DATA", "data/fsdd_all.h5")
+R = os.environ.get("V2_RUN", "runs/v2")
 STD = [f"{R}/std_f{k}" for k in range(5)]
 DROP = [f"{R}/drop_f{k}" for k in range(5)]
 LEVELS = "0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8"

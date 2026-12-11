@@ -98,16 +98,22 @@ def mcnemar(bits_a, bits_b):
 
 
 def pooled_mcnemar(g, c1, c2, p, seed):
-    a, b = "", ""
+    a, b, per = "", "", []
     for net in sorted(g[c1]):
         r1 = [r for r in g[c1][net].get(p, []) if r["seed"] == seed]
         r2 = [r for r in g[c2].get(net, {}).get(p, []) if r["seed"] == seed]
         if r1 and r2:
             a += r1[0]["bits"]; b += r2[0]["bits"]
+            per.append(mcnemar(r1[0]["bits"], r2[0]["bits"]))
     if not a:
         return None
     pv, n01, n10 = mcnemar(a, b)
-    return dict(p=pv, n=len(a), only_first=n01, only_second=n10)
+    return dict(p=pv, n=len(a), only_first=n01, only_second=n10, per_net=per)
+
+
+# SHD: all networks share one test set, so pooling recordings across networks
+# would count each recording several times. Report McNemar per network instead.
+SHARED_TEST = os.environ.get("V2_SHARED_TEST", "") == "1"
 
 
 def summarize(g, conds, A_key="A", FT_key="FT"):
@@ -258,7 +264,15 @@ def main(argv=None):
                 mc = [pooled_mcnemar(g, c1, c2, 0.8, s) for s in sorted({r["seed"] for d_ in g[c1].values() for rs in d_.values() for r in rs})]
                 mc = [m for m in mc if m]
                 tests[f"{c1}-{c2}"] = dict(diff=ci95(d), t_p=tp, signflip_p=signflip_p(d), mcnemar80=mc)
-                mcs = (f"Pooled McNemar at 80% damage over {mc[0]['n']} test recordings, per damage seed: "
+                if SHARED_TEST and mc:
+                    allp = [q[0] for m in mc for q in m["per_net"]]
+                    k = sum(q[0] < 0.05 and q[2] > q[1] for m in mc for q in m["per_net"])
+                    kk = sum(q[0] < 0.05 and q[1] > q[2] for m in mc for q in m["per_net"])
+                    mcs = (f"Per-network McNemar at 80% damage ({mc[0]['n'] // len(mc[0]['per_net'])} "
+                           f"test recordings each), over {len(allp)} network x seed pairs: first significantly better in {kk}, "
+                           f"second significantly better in {k} (p < 0.05); median p = {np.median(allp):.2g}.")
+                else:
+                  mcs = (f"Pooled McNemar at 80% damage over {mc[0]['n']} test recordings, per damage seed: "
                        + ", ".join(f"{m['only_first']}:{m['only_second']} (p={m['p']:.2g})" for m in mc)
                        + " [recordings only the first / only the second got right]" if mc else "")
                 lines.append(f"- **{c1} vs {c2}**: ΔAUDC {fmt(ci95(d), sign=True)} (paired t p = {tp:.3g}, "

@@ -22,6 +22,8 @@ After 80% H1 neuron death, restoring firing rates (threshold and synaptic-scalin
 
 ![Neuron loss curves](runs/v2/report/curves_std_neuron.png)
 
+**On real SHD** (same protocol, official test set, 49% healthy accuracy) the ranking holds but the gaps widen: AUDC A 0.52, D 0.68, E 0.84, F 0.92, FT 0.91. Rate homeostasis recovers only ~20% of lost accuracy at 80% damage (62% on FSDD). See [RESULTS_SHD.md](RESULTS_SHD.md) and [runs/shd_v2/report/results.md](runs/shd_v2/report/results.md).
+
 ## Repository layout
 
 ```
